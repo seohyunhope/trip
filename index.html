@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102c46">
+  <title>TRIPICK — 나에게 맞는 국내 여행</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">T</span> TRI<span>PICK</span></a>
+    <nav><a href="#discover">여행지 찾기</a><a href="#saved">내 여행</a></nav>
+    <button class="key-button" id="openKey">API KEY 설정</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">YOUR NEXT JOURNEY STARTS HERE</p>
+        <h1>어디로 떠날지<br><em>고민될 땐, TRIPICK.</em></h1>
+        <p class="hero-desc">대한민국 구석구석, 취향에 맞는 여행지를 발견하고<br>마음에 드는 장소를 나만의 리스트에 담아보세요.</p>
+        <a class="hero-cta" href="#discover">여행지 둘러보기 <span>↘</span></a>
+      </div>
+      <div class="hero-art" aria-label="여행 풍경 일러스트">
+        <div class="sun"></div><div class="mountain mountain-back"></div><div class="mountain mountain-front"></div>
+        <div class="lake"></div><div class="hero-stamp">GO<br>YOUR<br>WAY</div>
+        <div class="hero-caption"><span>01 / KOREA</span><b>Find your own place.</b></div>
+      </div>
+      <div class="hero-bottom"><span>EXPLORE KOREA</span><span>SCROLL TO DISCOVER ↓</span></div>
+    </section>
+
+
+    <section class="quiz-promo section" id="travelQuiz">
+      <div class="quiz-promo-copy">
+        <p class="eyebrow dark">FIND YOUR TRAVEL DNA</p>
+        <h2>나는 어떤 여행자일까?</h2>
+        <p>5개의 질문으로 나만의 여행 성향을 알아보고<br>취향에 맞는 국내 여행지를 추천받아 보세요.</p>
+        <button class="quiz-start" id="startQuiz">나의 여행 MBTI 알아보기 <span>→</span></button>
+      </div>
+      <div class="quiz-promo-art">
+        <div class="quiz-orbit orbit-one"></div><div class="quiz-orbit orbit-two"></div>
+        <div class="quiz-type type-n">N</div><div class="quiz-type type-s">S</div>
+        <div class="quiz-type type-a">A</div><div class="quiz-type type-f">F</div>
+        <div class="quiz-center">TRIP<br>STYLE</div>
+      </div>
+    </section>
+
+    <dialog id="quizDialog" class="quiz-dialog">
+      <div class="quiz-shell">
+        <button class="dialog-close" id="closeQuiz" aria-label="닫기">×</button>
+        <div id="quizProgress" class="quiz-progress"><span></span></div>
+        <div id="quizBody"></div>
+      </div>
+    </dialog>
+
+    <section class="discover section" id="discover">
+      <div class="section-heading">
+        <div><p class="eyebrow dark">CURATED FOR YOUR TRIP</p><h2>오늘은 어디가 좋을까요?</h2></div>
+        <p class="section-note">지역과 여행 테마를 선택해<br>새로운 여행지를 찾아보세요.</p>
+      </div>
+
+      <div class="search-panel">
+        <div class="search-field"><span class="field-icon">⌕</span><input id="keyword" type="search" placeholder="어떤 여행을 찾고 있나요? (예: 바다, 경복궁)"><button id="searchBtn">검색하기</button></div>
+        <div class="filters">
+          <label>지역<select id="areaSelect"><option value="">전국 전체</option><option value="1">서울</option><option value="2">인천</option><option value="3">대전</option><option value="4">대구</option><option value="5">광주</option><option value="6">부산</option><option value="7">울산</option><option value="8">세종</option><option value="31">경기</option><option value="32">강원</option><option value="33">충북</option><option value="34">충남</option><option value="35">경북</option><option value="36">경남</option><option value="37">전북</option><option value="38">전남</option><option value="39">제주</option></select></label>
+          <div class="theme-filter"><span>여행 테마</span><div class="chips" id="typeChips"><button class="chip active" data-type="">전체</button><button class="chip" data-type="12">관광지</button><button class="chip" data-type="14">문화시설</button><button class="chip" data-type="15">축제·행사</button><button class="chip" data-type="28">레포츠</button><button class="chip" data-type="32">숙박</button><button class="chip" data-type="39">맛집</button></div></div>
+        </div>
+      </div>
+
+      <div class="result-head"><div><span class="eyebrow dark">DISCOVER PLACES</span><h3 id="resultTitle">추천 여행지</h3></div><span id="resultCount" class="result-count">여행지를 불러오는 중...</span></div>
+      <div id="status" class="status" role="status">TourAPI 데이터를 불러오고 있습니다.</div>
+      <div id="places" class="places-grid"></div>
+      <div class="pagination"><button id="prevPage" disabled>← 이전</button><span id="pageLabel">1 / 1</span><button id="nextPage" disabled>다음 →</button></div>
+    </section>
+
+    <section class="saved-section section" id="saved">
+      <div class="section-heading">
+        <div><p class="eyebrow dark">YOUR PERSONAL COLLECTION</p><h2>마음에 든 곳, 모아보기.</h2></div>
+        <p class="section-note">하트 버튼을 눌러 저장한 여행지를<br>언제든 다시 확인할 수 있어요.</p>
+      </div>
+      <div class="saved-toolbar"><span id="savedCount">저장한 여행지 0곳</span><button id="clearSaved" class="text-button">전체 비우기</button></div>
+      <div id="savedPlaces" class="places-grid saved-grid"></div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">T</span> TRIPICK</a><p>대한민국 관광 정보와 함께하는 나만의 여행 발견</p><small>Data provided by 한국관광공사 TourAPI · 개인 프로젝트</small></footer>
+
+  <dialog id="keyDialog" class="key-dialog">
+    <form method="dialog" id="keyForm">
+      <button class="dialog-close" value="cancel" aria-label="닫기">×</button>
+      <p class="eyebrow dark">CONNECT TOURAPI</p><h2>TourAPI 연결하기</h2>
+      <p class="dialog-desc">공공데이터포털에서 발급받은 일반 인증키(Decoding)를 입력하세요. 키는 이 브라우저에만 저장됩니다.</p>
+      <label class="key-label" for="apiKey">일반 인증키 (Decoding)</label>
+      <input id="apiKey" type="password" placeholder="발급받은 서비스 키를 입력하세요" autocomplete="off">
+      <div class="dialog-actions"><button type="button" class="secondary" id="cancelKey">취소</button><button type="button" class="primary" id="saveKey">저장하고 연결</button></div>
+      <a class="portal-link" href="https://www.data.go.kr/data/15101578/openapi.do" target="_blank" rel="noopener">공공데이터포털에서 API 신청하기 ↗</a>
+    </form>
+  </dialog>
+
+  <dialog id="detailDialog" class="detail-dialog"><div id="detailContent"></div><button class="dialog-close detail-close" id="closeDetail">×</button></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
