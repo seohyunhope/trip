@@ -1,7 +1,5 @@
 const API_BASE = "https://apis.data.go.kr/B551011/KorService2/";
 const $ = (id) => document.getElementById(id);
-// 심사위원이 별도 입력 없이 데이터를 조회할 수 있도록 기본 인증키를 설정합니다.
- // 아래 따옴표 안에 발급받은 TourAPI 일반 인증키(Decoding)를 입력하세요.
 const DEFAULT_API_KEY = "6a3ca087b1e55705c4aeeee5205e9e4a19f77f1b918e1d14384d0f55cf7b3fa9";
 const state = { key: localStorage.getItem("tripick_api_key") || DEFAULT_API_KEY, page: 1, total: 0, type: "", items: [] };
 const TYPE_NAMES = {"12":"관광지","14":"문화시설","15":"축제·행사","25":"여행코스","28":"레포츠","32":"숙박","38":"쇼핑","39":"음식점"};
