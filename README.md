@@ -40,22 +40,3 @@
 - `detailCommon2`: 공통 상세정보 조회
 
 Base URL: `https://apis.data.go.kr/B551011/KorService2/`
-
-## 배포 (GitHub Pages)
-1. GitHub에서 새 Public Repository를 만듭니다.
-2. `index.html`, `style.css`, `app.js`, `README.md`를 저장소 최상위(root)에 업로드합니다.
-3. 저장소의 **Settings → Pages**로 이동합니다.
-4. **Deploy from a branch**를 선택하고 `main` 브랜치의 `/ (root)`를 지정한 뒤 Save를 누릅니다.
-5. 잠시 후 표시되는 `https://사용자명.github.io/저장소명/` 주소로 접속합니다.
-6. 배포 주소에서 API 인증키를 입력하고 검색 결과가 실제 표시되는지 확인합니다.
-
-## 문제 해결
-- `SERVICE_KEY_IS_NOT_REGISTERED_ERROR`: 활용 신청 승인 여부와 인증키 종류(Decoding)를 확인하세요.
-- `SERVICE_KEY_IS_NOT_REGISTERED_ERROR` 또는 인증 오류: 키에 공백이 포함되지 않았는지 확인하고, 인코딩 키/디코딩 키를 혼동하지 않았는지 확인하세요.
-- `Failed to fetch`: 브라우저 네트워크, API 서버 상태 및 CORS 정책을 확인하세요. CORS 차단이 확인되면 GitHub Pages만으로는 우회할 수 없으므로 허용된 중계 서버가 필요합니다.
-- 결과가 비어 있음: 지역·테마 필터를 바꾸거나 다른 검색어를 입력해 보세요.
-
-## 해커톤 회고 예시
-TourAPI의 지역기반·키워드검색·상세정보 API를 연결해 실제 관광 데이터를 화면에 출력했습니다.  
-DB 없이 localStorage를 활용해 브라우저에 여행지 북마크를 저장하도록 구현했습니다.  
-GitHub Pages 배포 후 인증키와 API 응답을 확인하고, 검색 및 저장 기능을 점검했습니다.
